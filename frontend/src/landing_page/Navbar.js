@@ -81,7 +81,7 @@ function Navbar() {
                     {userLoggedIn ? (
                         <>
                             <li className="nav-item">
-                                <Link to={`/profile/${localStorage.getItem("userID")}`} className="nav-links">
+                                <Link to={`/profile`} className="nav-links">
                                     👤 {userName} 
                                 </Link>
                             </li>

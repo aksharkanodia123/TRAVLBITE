@@ -29,7 +29,7 @@ function Login({ open = false, onClose = () => {} }) {
       setCurrentUser(res.data.userID);
       setLoading(false);
 
-      window.location.href = `/profile/${res.data.userID}`;
+      window.location.href = `/profile`;
       onClose(); // close popup
     } catch (err) {
       setShowError(true);
@@ -44,8 +44,12 @@ function Login({ open = false, onClose = () => {} }) {
       open={open}
       trigger={
         !open && (
-          <Link className="nav-links active" role="button" style={{ color: "white" }}>
-              Login
+          <Link
+            className="nav-links active"
+            role="button"
+            style={{ color: "white" }}
+          >
+            Login
           </Link>
         )
       }
@@ -73,7 +77,10 @@ function Login({ open = false, onClose = () => {} }) {
             Welcome Back!
           </h2>
           <p className="text-muted mb-4">Please enter your credentials below</p>
-          <div className="input-container" style={{ display: "flex", flexDirection: "column" }}>
+          <div
+            className="input-container"
+            style={{ display: "flex", flexDirection: "column" }}
+          >
             <label>Email</label>
             <input
               type="email"
@@ -100,7 +107,11 @@ function Login({ open = false, onClose = () => {} }) {
           <Link
             to="/forgot-password"
             onClick={close}
-            style={{ marginLeft: "350px", marginTop: "20px", textDecoration: "none" }}
+            style={{
+              marginLeft: "350px",
+              marginTop: "20px",
+              textDecoration: "none",
+            }}
           >
             Forgot Password?
           </Link>
@@ -128,7 +139,10 @@ function Login({ open = false, onClose = () => {} }) {
             <div className="line"></div>
           </div>
 
-          <div className="googleLogin" style={{ justifyContent: "center", display: "flex" }}>
+          <div
+            className="googleLogin"
+            style={{ justifyContent: "center", display: "flex" }}
+          >
             <GoogleLogin
               onSuccess={(credentialResponse) => {
                 try {
@@ -136,7 +150,7 @@ function Login({ open = false, onClose = () => {} }) {
                   localStorage.setItem("token", credentialResponse.credential);
                   localStorage.setItem("userID", decoded.sub);
                   setCurrentUser(decoded.sub);
-                  window.location.href = `/profile/${decoded.sub}`;
+                  window.location.href = `/`; // ✅ Redirect without showing user ID
                   onClose(); // close popup
                 } catch (e) {
                   console.error(e);
@@ -150,7 +164,11 @@ function Login({ open = false, onClose = () => {} }) {
 
           <p className="text-muted text-center" style={{ marginTop: "15px" }}>
             Don't have an account?
-            <Link to="/signup" onClick={close} style={{ color: "purple", marginLeft: "7px" }}>
+            <Link
+              to="/signup"
+              onClick={close}
+              style={{ color: "purple", marginLeft: "7px" }}
+            >
               Sign Up
             </Link>
           </p>
